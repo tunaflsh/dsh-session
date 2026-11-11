@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
   SessionMetaCache, descendantIds, exportSession, listSessions, listTrash, migrateSessionPreset,
-  moveSession, purgeSession, purgeSessionTree, restoreSession, restoreSessionTree, scanDiskSessions, trashSession,
+  moveSession, preflightMove, purgeSession, purgeSessionTree, restoreSession, restoreSessionTree, scanDiskSessions, trashSession,
 } from '../lib/store.js';
-import { encodeSessionArtifact, readSessionArtifact, readSessionHeader, writeFileAtomic } from '../lib/session-files.js';
+import { encodeSessionArtifact, readSessionArtifact, readSessionHeader, sessionDirFor, writeFileAtomic } from '../lib/session-files.js';
 
 const HEADER = {
   type: 'session', version: 4, createdAt: 1, isSeeded: false, delegationDepth: 0, cwd: '/w',
@@ -88,6 +88,23 @@ test('move rewrites the header, relocates the directory and keeps events', () =>
   assert.match(artifact.content, /Hello world/);
   assert.match(artifact.content, /A reply/);
   assert.equal(result.artifactPath.endsWith('session.v4.jsonl.zstd'), true);
+});
+
+test('preflightMove validates an existing target without touching the source', () => {
+  const paths = fixture();
+  const target = '/tmp/target-workspace';
+  const pre = preflightMove('session-abc', target, paths);
+  assert.equal(pre.noop, false);
+  assert.equal(pre.targetDir, sessionDirFor(paths.root, target, 'session-abc'));
+  assert.equal(existsSync(paths.dir), true);
+
+  mkdirSync(pre.targetDir, { recursive: true });
+  assert.throws(
+    () => preflightMove('session-abc', target, paths),
+    (error) => error.code === 'target-exists',
+  );
+  assert.equal(existsSync(paths.dir), true);
+  assert.equal(preflightMove('session-abc', '/w', paths).noop, true);
 });
 
 test('moving to the same cwd is a no-op', () => {
