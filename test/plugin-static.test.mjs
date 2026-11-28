@@ -120,3 +120,8 @@ test('store keeps artifact generation and multi-frame helpers in one place', () 
   assert.match(source, /artifactNameForHeader/);
   assert.match(source, /SessionMetaCache/);
 });
+
+test('client exposes the More-menu entry', () => {
+  const source = read('client.js');
+  assert.match(source, /MenuItemButton/);
+});
