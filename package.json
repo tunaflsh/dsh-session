@@ -33,6 +33,9 @@
     "dsh": ">=0.2.0",
     "node": "^22.15.0 || >=24.0.0"
   },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
   "exports": {
     ".": {
       "default": "./lib/index.js"

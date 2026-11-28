@@ -114,6 +114,31 @@ Agent 预设迁移、批量操作与 Markdown 导出。
 - 内置预设名与优先级名称按当前语言显示；工作区、会话标题等用户数据不翻译。
 - 宿主侧校验/诊断错误（例如路径围栏失败）目前仍返回中文原文，便于定位问题。
 
+## 配置
+
+在 profile 的 `cordis.patch.yml` 里给 `dsh-session` 行传 `features`，只写要关闭的项；
+未写的保持开启，非布尔值忽略。
+
+```yaml
+- id: dsh-session
+  config:
+    features:
+      pin: false
+      review: false
+      move: false
+      preset: false
+```
+
+可用开关：`pin`、`rename`、`favorite`、`review`、`tags`、`priority`、`archive`、
+`export`、`copy`、`copyCwd`、`move`、`preset`、`trash`（会话头部按钮）。这些开关只
+影响会话头部；会话管理页仍保留完整功能。侧栏入口的位置由设置页「侧栏入口」开关控制
+（侧栏底部 / More 菜单），不再使用 `features` 配置。
+
+生效路径：DSH 0.2.3 起，宿主把 `features` 作为 `.volatile()` 配置随启动图同步到客户端；
+客户端通过 `SyncedConfig` 的 ref 读取并订阅后续变更，无需轮询或自定义推送。旧版宿主
+回退到 `GET /api/session-hub/config` 作为基线。手工修改 `cordis.patch.yml` 仍需重载
+插件。客户端不缓存开关，避免旧值盖住新配置。
+
 ## 安装
 
 从 npm 安装：
