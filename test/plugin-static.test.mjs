@@ -10,6 +10,9 @@ test('host API authenticates, serializes mutations and validates annotations', (
   assert.match(source, /kind: 'prefix'/);
   assert.match(source, /export const Config/);
   assert.match(source, /volatile\(\)/);
+  assert.match(source, /auth: 'required'/);
+  assert.match(source, /authenticate\(req, peer\)/);
+  assert.match(source, /peer\.principal\?\.kind/);
   assert.match(source, /expectedRevision/);
   assert.match(source, /archiveSession\(id, \{ stopActivity: false \}\)/);
   assert.match(source, /retireLiveSession/);
