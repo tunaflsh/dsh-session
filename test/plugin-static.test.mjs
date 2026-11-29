@@ -8,6 +8,8 @@ test('host API authenticates, serializes mutations and validates annotations', (
   const source = read('index.js');
   assert.match(source, /connection\.admit/);
   assert.match(source, /kind: 'prefix'/);
+  assert.match(source, /export const Config/);
+  assert.match(source, /volatile\(\)/);
   assert.match(source, /expectedRevision/);
   assert.match(source, /archiveSession\(id, \{ stopActivity: false \}\)/);
   assert.match(source, /retireLiveSession/);
@@ -53,6 +55,10 @@ test('client follows theme tokens and registers the expected slots', () => {
   for (const slot of ['shell.overlay', 'sidebar.footer.action', 'conversation.session.header.actions', 'settings.plugins.tab']) {
     assert.match(source, new RegExp(`ctx\\.slots\\.inject\\('${slot.replace(/\./g, '\\.')}'`));
   }
+  assert.match(source, /api\('\/config'\)/);
+  assert.match(source, /syncedConfig\?\.features/);
+  assert.match(source, /ref\.subscribe\(applySynced\)/);
+  assert.match(source, /useFeatures/);
   assert.match(source, /batch-annotations/);
   assert.match(source, /preset-migrate/);
   assert.match(source, /MoveDialog/);
@@ -119,4 +125,9 @@ test('store keeps artifact generation and multi-frame helpers in one place', () 
   assert.match(source, /publishSessionArtifact/);
   assert.match(source, /artifactNameForHeader/);
   assert.match(source, /SessionMetaCache/);
+});
+
+test('client exposes the More-menu entry', () => {
+  const source = read('client.js');
+  assert.match(source, /MenuItemButton/);
 });
