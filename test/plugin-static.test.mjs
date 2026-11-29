@@ -52,7 +52,7 @@ test('client follows theme tokens and registers the expected slots', () => {
   for (const token of ['--dsw-alias-bg-overlay', '--dsw-alias-label-primary', '--dsw-alias-state-error-primary']) {
     assert.match(source, new RegExp(token));
   }
-  for (const slot of ['shell.overlay', 'sidebar.footer.action', 'conversation.session.header.actions', 'settings.plugins.tab']) {
+  for (const slot of ['shell.overlay', 'sidebar.footer.action', 'sidebar.panellist.actions', 'conversation.session.header.actions', 'settings.section']) {
     assert.match(source, new RegExp(`ctx\\.slots\\.inject\\('${slot.replace(/\./g, '\\.')}'`));
   }
   assert.match(source, /api\('\/config'\)/);
